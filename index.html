@@ -213,16 +213,6 @@
       border: 1px solid rgba(255,255,255,.9);
     }
 
-    .memory-photo {
-      width: min(100%, 430px);
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 22px;
-      margin-top: 22px;
-      border: 1px solid rgba(255,255,255,.9);
-      box-shadow: 0 16px 35px rgba(103,57,76,.12);
-    }
-
     .gift {
       margin-top: 25px;
       padding: 22px;
@@ -256,6 +246,30 @@
       color: var(--muted);
       line-height: 1.62;
       max-width: 470px;
+    }
+
+    .handoff {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(201,105,136,.08);
+      border: 1px solid rgba(201,105,136,.14);
+      animation: rise .45s ease both;
+    }
+
+    .handoff.visible { display: block; }
+
+    .handoff strong {
+      display: block;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .handoff span {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.55;
     }
 
     .reveal {
@@ -468,16 +482,6 @@
 
     .final-note strong { color: var(--text); }
 
-    .last-line {
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(201,105,136,.08);
-      color: var(--accent-dark);
-      font-weight: 800;
-      line-height: 1.5;
-    }
-
     .progress {
       position: fixed;
       top: 14px;
@@ -567,6 +571,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="progress" aria-label="Progreso">
@@ -577,27 +582,38 @@
 
   <div class="cinema" id="cinema">
     <div id="countdown" class="countdown">3</div>
+
     <div id="unlockScene" class="unlock-scene">
       <div class="unlock-kicker">Nueva parada desbloqueada</div>
       <div class="unlock-title">EL BARRIO</div>
+
       <div class="unlock-sub">
         Nuestra ruta de conciertos acaba de sumar una nueva historia.
       </div>
 
       <div class="ticket">
         <strong>🎟️ Dos entradas para El Barrio</strong>
-        <span>Porque después de Emilia y con Morat esperándonos, todavía nos quedaba otra parada.</span>
+        <span>
+          Porque después de Emilia y con Morat esperándonos,
+          todavía nos quedaba otra parada.
+        </span>
       </div>
 
-      <button class="primary" onclick="closeCinema()">Volver a la sorpresa ❤️</button>
+      <button class="primary" onclick="closeCinema()">Volver ❤️</button>
     </div>
   </div>
+
 
   <!-- 1. PORTADA -->
   <section class="screen active">
     <div class="panel">
+
       <p class="eyebrow">28 · 08 · 2026</p>
-      <h1>24 <span class="name">Noemí</span></h1>
+
+      <h1>
+        24
+        <span class="name">Noemí</span>
+      </h1>
 
       <img class="hero-photo" src="portada.jpg" alt="Noemí y yo">
 
@@ -607,77 +623,140 @@
       </p>
 
       <div class="date">❤️ 4 años compartiendo historias</div>
+
       <br>
+
       <button class="primary" onclick="nextScreen()">Empezar</button>
+
     </div>
   </section>
+
 
   <!-- 2. INTRO -->
   <section class="screen">
     <div class="panel">
+
       <p class="eyebrow">Antes de empezar</p>
-      <h2>Hay regalos que se compran.<br>Y otros que se cuentan.</h2>
+
+      <h2>
+        Hay regalos que se compran.<br>
+        Y otros que se cuentan.
+      </h2>
 
       <p class="lead">
         He preparado tres pequeñas paradas para hoy.
-        Cada una significa algo distinto, y cada una nos lleva un poquito más lejos.
+        Cada una significa algo distinto,
+        y cada una nos lleva un poquito más lejos.
       </p>
 
       <div class="counter">
-        <div class="stat"><strong>24</strong><span>años tuyos</span></div>
-        <div class="stat"><strong>4</strong><span>años juntos</span></div>
-        <div class="stat"><strong>3</strong><span>sorpresas</span></div>
+        <div class="stat">
+          <strong>24</strong>
+          <span>años tuyos</span>
+        </div>
+
+        <div class="stat">
+          <strong>4</strong>
+          <span>años juntos</span>
+        </div>
+
+        <div class="stat">
+          <strong>3</strong>
+          <span>sorpresas</span>
+        </div>
       </div>
 
       <button class="primary" onclick="nextScreen()">Primera parada</button>
+
     </div>
   </section>
+
 
   <!-- 3. CROCS -->
   <section class="screen">
     <div class="panel">
+
       <p class="eyebrow">Sorpresa 1 · De parte de todos</p>
-      <h2>Empezamos por algo que querías 👀</h2>
+
+      <h2>
+        Empezamos por algo<br>
+        que llevabas queriendo un tiempo 👀
+      </h2>
 
       <div class="gift">
+
         <div class="gift-icon">🎁</div>
-        <h3>Una pista</h3>
+
+        <h3>Primera pista</h3>
 
         <p>
-          No es exactamente elegante, pero sí cómoda.
-          Y casualmente llevabas un tiempo queriendo unas…
+          No voy a decirte lo que es todavía.<br><br>
+          Solo te diré que tiene que ver con algo que tú misma querías,
+          que vas a poder usar mucho y que esta vez no viene solo de mi parte.
         </p>
 
-        <button class="primary" onclick="revealGift('crocsReveal', this)">Descubrir regalo</button>
+        <button class="primary" id="crocsClueButton" onclick="showHandoff('crocs')">
+          Ya tengo mi pista
+        </button>
+
+        <div class="handoff" id="crocsHandoff">
+          <strong>Ahora aparta el móvil un momento ❤️</strong>
+          <span>
+            Es hora de abrir tu primer regalo.
+            Cuando lo tengas en las manos, vuelve aquí.
+          </span>
+
+          <br>
+
+          <button class="primary" onclick="revealAfterOpening('crocs')">
+            Ya lo he abierto
+          </button>
+        </div>
 
         <div class="reveal" id="crocsReveal">
           <div class="reveal-box">
             <strong>✨ Unas Crocs</strong>
             <span class="tiny">
-              Un regalo de parte de todos tus amigos, porque hoy tocaba darte un caprichito que sabíamos que querías.
+              Un regalo de parte de todos tus amigos,
+              porque sabíamos que llevabas un tiempo queriéndolas.
             </span>
           </div>
         </div>
+
       </div>
 
-      <div class="between">
+      <div class="between" id="crocsBetween" style="display:none">
         Primera parada completada.<br>
         Ahora viene algo un poquito más personal.
       </div>
 
-      <button class="ghost" onclick="nextScreen()">Seguir →</button>
+      <button
+        class="ghost"
+        id="crocsContinue"
+        style="display:none"
+        onclick="nextScreen()"
+      >
+        Seguir →
+      </button>
+
     </div>
   </section>
+
 
   <!-- 4. TORTUGA -->
   <section class="screen">
     <div class="panel">
+
       <p class="eyebrow">Sorpresa 2 · Esta es más tuya</p>
-      <h2>Hay recuerdos pequeños<br>que significan muchísimo.</h2>
+
+      <h2>
+        Hay recuerdos pequeños<br>
+        que significan muchísimo.
+      </h2>
 
       <p class="lead">
         Algunos recuerdos de la infancia se quedan para siempre.
-        Y sé que hay uno, con caparazón incluido, que ocupa un lugar muy especial para ti.
+        Y sé que hay uno que ocupa un lugar muy especial para ti.
       </p>
 
       <div class="turtle-stage">
@@ -685,35 +764,73 @@
       </div>
 
       <div class="turtle-message" id="turtleMessage">
-        Creo que ya sabes por dónde va esto…
+        Creo que esta pista es bastante clara…
       </div>
 
-      <button class="primary" id="turtleButton" onclick="startTurtle()">Seguir la pista 🐢</button>
+      <button
+        class="primary"
+        id="turtleButton"
+        onclick="startTurtle()"
+      >
+        Ver mi pista 🐢
+      </button>
+
+      <div class="handoff" id="turtleHandoff">
+        <strong>Ahora te toca abrir el segundo regalo ❤️</strong>
+        <span>
+          Guarda esta pista en la cabeza,
+          deja el móvil un momento y abre lo que tienes delante.
+        </span>
+
+        <br>
+
+        <button
+          class="primary"
+          onclick="revealAfterOpening('turtle')"
+        >
+          Ya lo he abierto
+        </button>
+      </div>
 
       <div class="reveal" id="turtleReveal">
         <div class="reveal-box">
           <strong>🐢 Un abalorio de tortuga para tu Pandora</strong>
           <span class="tiny">
-            Porque sé lo especiales que son para ti y todo lo que te recuerdan a tu infancia.
+            Porque sé lo especiales que son para ti
+            y todo lo que te recuerdan a tu infancia.
             Quería que pudieras llevar un pedacito de ese recuerdo siempre contigo.
           </span>
         </div>
       </div>
 
-      <div class="between">
+      <div class="between" id="turtleBetween" style="display:none">
         Y ahora sí…<br>
         queda la parada que más ganas tenía de enseñarte.
       </div>
 
-      <button class="ghost" id="turtleContinue" style="display:none" onclick="nextScreen()">Última parada →</button>
+      <button
+        class="ghost"
+        id="turtleContinue"
+        style="display:none"
+        onclick="nextScreen()"
+      >
+        Última parada →
+      </button>
+
     </div>
   </section>
+
 
   <!-- 5. CONCIERTOS -->
   <section class="screen">
     <div class="panel">
+
       <p class="eyebrow">Sorpresa 3 · La última</p>
-      <h2>Hay algo que estamos convirtiendo en tradición.</h2>
+
+      <h2>
+        Hay algo que estamos<br>
+        convirtiendo en tradición.
+      </h2>
 
       <p class="lead">
         No sé cuántos conciertos acabaremos viendo juntos.
@@ -721,173 +838,362 @@
       </p>
 
       <div class="concert-route">
+
         <div class="concert">
           <div class="ico">🎤</div>
+
           <div>
             <strong>Emilia</strong>
             <small>Una parada ya vivida</small>
           </div>
+
           <span class="badge">✓ HECHO</span>
         </div>
 
+
         <div class="concert">
+
           <div class="ico">🎶</div>
+
           <div>
             <strong>Morat · Sevilla</strong>
             <small>Tu regalo para nuestro aniversario</small>
           </div>
+
           <span class="badge">PRÓXIMO</span>
+
         </div>
+
 
         <div class="concert locked" id="secretConcert">
+
           <div class="ico">🔒</div>
+
           <div>
             <strong>?????</strong>
-            <small>Nueva parada bloqueada</small>
+            <small>Hay otra parada esperando</small>
           </div>
+
           <span class="badge">SECRETO</span>
+
         </div>
+
       </div>
 
-      <button class="primary" id="unlockConcertButton" onclick="unlockConcert()">
-        Desbloquear nuestra próxima parada
-      </button>
 
-      <button class="ghost" id="concertContinue" style="display:none" onclick="nextScreen()">
+      <div class="gift">
+
+        <h3>Última pista</h3>
+
+        <p>
+          Emilia fue la primera.<br>
+          Morat será la siguiente.<br><br>
+          Y parece que nuestra ruta todavía tenía sitio para alguien más.
+        </p>
+
+        <button
+          class="primary"
+          id="concertClueButton"
+          onclick="showHandoff('concert')"
+        >
+          Ya tengo mi pista
+        </button>
+
+
+        <div class="handoff" id="concertHandoff">
+
+          <strong>Este es el último ❤️</strong>
+
+          <span>
+            Ahora sí: deja el móvil,
+            abre tu último regalo y vuelve cuando sepas qué nueva parada nos espera.
+          </span>
+
+          <br>
+
+          <button
+            class="primary"
+            onclick="unlockConcert()"
+          >
+            Ya lo he abierto
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <button
+        class="ghost"
+        id="concertContinue"
+        style="display:none"
+        onclick="nextScreen()"
+      >
         Terminar ❤️
       </button>
+
     </div>
   </section>
+
 
   <!-- 6. FINAL -->
   <section class="screen">
     <div class="panel">
-      <p class="eyebrow">Feliz cumpleaños</p>
-      <h2>Y esto solo es<br>el principio de tus 24.</h2>
 
-      <img class="final-photo" src="final.jpg" alt="Una foto nuestra especial">
+      <p class="eyebrow">Feliz cumpleaños</p>
+
+      <h2>
+        Y esto solo es<br>
+        el principio de tus 24.
+      </h2>
+
+      <img
+        class="final-photo"
+        src="final.jpg"
+        alt="Una foto nuestra especial"
+      >
 
       <div class="final-note">
-        <strong>Feliz cumpleaños, Noemí ❤️</strong><br><br>
 
-        Espero seguir estando a tu lado para celebrar muchos cumpleaños más,
-        descubrir sitios nuevos, ir a muchos más conciertos y seguir llenando
-        nuestra historia de pequeñas cosas que algún día recordaremos como enormes.
+        <strong>
+          Feliz cumpleaños, mi vida ❤️
+        </strong>
+
         <br><br>
 
-        Gracias por estos cuatro años, por todo lo vivido y por todo lo que todavía nos queda.
+        Espero seguir estando a tu lado
+        para celebrar muchos cumpleaños más,
+        descubrir sitios nuevos,
+        ir a muchos más conciertos
+        y seguir llenando nuestra historia
+        de pequeñas cosas que algún día
+        recordaremos como enormes.
+
         <br><br>
 
-        Te quiero.
+        Gracias por estos cuatro años,
+        por todo lo vivido
+        y por todo lo que todavía nos queda.
+
+        <br><br>
+
+        Te quiero mucho bebe.
+
       </div>
 
-      <button class="primary" onclick="celebrate()">🎉 Feliz 24</button>
+      <button
+        class="primary"
+        onclick="celebrate()"
+      >
+        🎉 Feliz 24
+      </button>
+
     </div>
   </section>
 
+
   <script>
     let current = 0;
+
     const screens = [...document.querySelectorAll('.screen')];
     const progress = [...document.querySelectorAll('.progress span')];
 
+
     function updateProgress() {
-      progress.forEach((dot, index) => dot.classList.toggle('on', index === current));
+      progress.forEach((dot, index) =>
+        dot.classList.toggle('on', index === current)
+      );
     }
+
 
     function nextScreen() {
       screens[current].classList.remove('active');
-      current = Math.min(current + 1, screens.length - 1);
+
+      current = Math.min(
+        current + 1,
+        screens.length - 1
+      );
+
       screens[current].classList.add('active');
+
       updateProgress();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'instant'
+      });
     }
 
-    function revealGift(id, button) {
-      document.getElementById(id).classList.add('visible');
-      button.style.display = 'none';
+
+    function showHandoff(type) {
+      document.getElementById(type + 'ClueButton').style.display = 'none';
+      document.getElementById(type + 'Handoff').classList.add('visible');
     }
+
+
+    function revealAfterOpening(type) {
+
+      document
+        .getElementById(type + 'Handoff')
+        .classList.remove('visible');
+
+      document
+        .getElementById(type + 'Reveal')
+        .classList.add('visible');
+
+      document.getElementById(type + 'Between').style.display = 'block';
+
+      document.getElementById(type + 'Continue').style.display = 'inline-block';
+    }
+
 
     function startTurtle() {
+
       const turtle = document.getElementById('turtle');
       const msg = document.getElementById('turtleMessage');
       const btn = document.getElementById('turtleButton');
-      const reveal = document.getElementById('turtleReveal');
-      const cont = document.getElementById('turtleContinue');
+      const handoff = document.getElementById('turtleHandoff');
 
       btn.style.display = 'none';
+
       turtle.classList.add('walk');
 
-      setTimeout(() => msg.classList.add('show'), 2500);
+      setTimeout(() => {
+        msg.classList.add('show');
+      }, 2500);
 
       setTimeout(() => {
-        reveal.classList.add('visible');
-        cont.style.display = 'inline-block';
+        handoff.classList.add('visible');
       }, 3300);
     }
 
+
     function unlockConcert() {
-      document.getElementById('unlockConcertButton').style.display = 'none';
+
+      document
+        .getElementById('concertHandoff')
+        .classList.remove('visible');
 
       const cinema = document.getElementById('cinema');
       const countdown = document.getElementById('countdown');
       const unlockScene = document.getElementById('unlockScene');
 
       cinema.classList.add('show');
+
       countdown.style.display = 'block';
+
       unlockScene.classList.remove('show');
 
       let number = 3;
+
       countdown.textContent = number;
 
       const timer = setInterval(() => {
+
         number--;
 
         if (number > 0) {
+
           countdown.textContent = number;
+
           countdown.style.animation = 'none';
+
           void countdown.offsetWidth;
-          countdown.style.animation = 'countdownPulse .75s ease both';
+
+          countdown.style.animation =
+            'countdownPulse .75s ease both';
+
         } else {
+
           clearInterval(timer);
+
           countdown.style.display = 'none';
+
           unlockScene.classList.add('show');
+
           celebrate(90);
 
-          const concert = document.getElementById('secretConcert');
+          const concert =
+            document.getElementById('secretConcert');
+
           concert.classList.remove('locked');
+
           concert.innerHTML = `
             <div class="ico">🎟️</div>
+
             <div>
               <strong>El Barrio</strong>
               <small>Nuestra próxima nueva parada</small>
             </div>
-            <span class="badge">DESBLOQUEADO</span>
+
+            <span class="badge">
+              DESBLOQUEADO
+            </span>
           `;
 
-          document.getElementById('concertContinue').style.display = 'inline-block';
+          document.getElementById(
+            'concertContinue'
+          ).style.display = 'inline-block';
+
         }
+
       }, 900);
     }
 
+
     function closeCinema() {
-      document.getElementById('cinema').classList.remove('show');
+      document
+        .getElementById('cinema')
+        .classList.remove('show');
     }
 
+
     function celebrate(amount = 70) {
-      const wrap = document.getElementById('confetti');
-      const colors = ['#c96988', '#9d4968', '#c9974b', '#f2b6c8', '#ffffff'];
+
+      const wrap =
+        document.getElementById('confetti');
+
+      const colors = [
+        '#c96988',
+        '#9d4968',
+        '#c9974b',
+        '#f2b6c8',
+        '#ffffff'
+      ];
 
       for (let i = 0; i < amount; i++) {
-        const bit = document.createElement('i');
-        bit.style.left = Math.random() * 100 + 'vw';
-        bit.style.background = colors[Math.floor(Math.random() * colors.length)];
-        bit.style.animationDuration = (2.8 + Math.random() * 2.3) + 's';
-        bit.style.animationDelay = (Math.random() * .35) + 's';
-        bit.style.transform = `rotate(${Math.random() * 180}deg)`;
+
+        const bit =
+          document.createElement('i');
+
+        bit.style.left =
+          Math.random() * 100 + 'vw';
+
+        bit.style.background =
+          colors[
+            Math.floor(
+              Math.random() * colors.length
+            )
+          ];
+
+        bit.style.animationDuration =
+          (2.8 + Math.random() * 2.3) + 's';
+
+        bit.style.animationDelay =
+          (Math.random() * .35) + 's';
+
+        bit.style.transform =
+          `rotate(${Math.random() * 180}deg)`;
+
         wrap.appendChild(bit);
-        setTimeout(() => bit.remove(), 5600);
+
+        setTimeout(
+          () => bit.remove(),
+          5600
+        );
       }
     }
   </script>
+
 </body>
 </html>
